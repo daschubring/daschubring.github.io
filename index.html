@@ -224,17 +224,72 @@ I am a postdoctoral researcher trained in high-energy theory. My research focuse
     <summary>Machine learning techniques for lattice field theories</summary>
     <div class="fold-body">
 
-      <figure class="media-figure">
- <img
-    src="assets/seuratSDEdit.png"
-    alt="Seurat's A Sunday Afternoon, with details following the statistics of the O(3) model"
-    loading="lazy" decoding="async" width="600" >
-  <figcaption>
-A diffusion model trained on the classical Heisenberg model can be used to modify Seurat's painting <em>A Sunday Afternoon on the Island of La Grande Jatte</em> to apply a texture which is consistent with the statistics of the field theory. Different unit vector spins are assigned distinct saturated colors. At top right is a 64 x 64 lattice close up of the face of the man with a top hat. At bottom right is a genuine 64 x 64 field configuration of the classical Heisenberg model. Methods like these can be used to generate large lattice samples efficiently by training multiple models at different levels of coarse-graining.
+<figure style="width: 70%; margin: 1.5em auto;">
+  <img src="assets/seuratSDEdit.png"
+       style="width: 100%; height: auto; display: block;"
+       alt="Seurat's A Sunday Afternoon">
+
+  <figcaption style="font-family: Georgia, serif;
+                   font-size: 0.95em;
+                   color: white;
+                   line-height: 1.5;
+                   margin-top: 0.8em;">
+    A diffusion model trained on the classical Heisenberg model can
+    be used to modify Seurat's painting
+    <i>A Sunday Afternoon on the Island of La Grande Jatte</i>
+    to apply a texture which is consistent with the short-distance
+    correlations of the field theory. Different unit vector spins
+    are assigned distinct saturated colors. At top right is a
+    64 × 64 lattice close up of the face of the man with a top hat.
+    At bottom right is a genuine 64 × 64 field configuration of the
+    classical Heisenberg model. Methods like these can be used to
+    generate large lattice samples efficiently by training multiple
+    models at different levels of coarse-graining.     <a href="https://github.com/daschubring/o3-cp1-diffusion">GitHub repository</a> 
   </figcaption>
 </figure>
+ 
+<p>
+By learning to reverse the gradual corruption of an image by noise,
+a diffusion model can generate entirely new images starting from pure
+noise. This is the idea behind image generation tools such as Stable
+Diffusion and DALL-E 2, but it also provides a powerful new approach
+to sampling probability distributions of interest in physics.
+</p>
 
-Paper released 10/29/26, <a href="https://arxiv.org/abs/2610.39568">[2610.39568]</a>. <a href="https://github.com/daschubring/o3-cp1-diffusion">GitHub repository</a>
+<p>
+In my recent work [<a href="https://arxiv.org/abs/2610.39568">2610.39568</a>],
+I trained a diffusion model on the two-dimensional classical Heisenberg
+model, a simple model of magnetism in which a unit vector representing
+a spin is assigned to each site of a lattice. In high-energy physics,
+this is known as the O(3) nonlinear sigma model, and it shares several
+important qualitative features with the four-dimensional Yang–Mills
+gauge theories that underlie the physics of quarks and gluons.
+The diffusion model accurately reproduces both the spin correlation
+functions and the distribution of topological charge.
+</p>
+
+<p>
+At a more technical level, extending score-based diffusion models
+to fields taking values on a sphere required developing a
+boundary-layer approximation to the spherical heat kernel.
+The computational cost of evaluating the learned score motivated me
+to introduce diagnostics based on Stein (or Schwinger–Dyson)
+identities, which assess the accuracy of the learned score without
+requiring full reverse-diffusion sampling. I also investigated
+multiscale sampling techniques in which configurations are first
+generated on a coarse lattice and then refined at higher resolution,
+reducing computational cost while improving the accuracy of sampled
+correlation functions.
+</p>
+
+<p>
+More recently, I have been investigating the use of normalizing
+flows to address the sign problem in theories with complex actions.
+I am studying the relation between Lefschetz thimble decompositions
+and multimodal probability distributions, using the exactly solvable
+mean-field Ising model at complex coupling as a testing ground.
+</p>
+
       
     </div>
   </details>
